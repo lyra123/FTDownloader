@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment and secrets
+.env
+.env.*
+
+# Logs and local download state
+debug.txt
+bulk.txt
+bulk.txt.bak
+
+# macOS
+.DS_Store
