@@ -14,6 +14,7 @@ from pathlib import Path
 from colorama import Fore, init
 from tqdm import tqdm
 
+from http_compat import apply_encoding_fallback
 from providers import FapTapAdapter
 
 # Config
@@ -128,7 +129,7 @@ def create_session():
         timeout=timeout,
         connector=connector,
         cookie_jar=aiohttp.CookieJar(unsafe=True),
-        headers=headers
+        headers=apply_encoding_fallback(headers)
     )
 
 # File Download Using Session

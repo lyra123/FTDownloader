@@ -7,6 +7,8 @@ from urllib.parse import urljoin
 
 import aiohttp
 
+from http_compat import apply_encoding_fallback
+
 
 BASE_URL = "https://faptap.net"
 TIMEOUT = aiohttp.ClientTimeout(total=30)
@@ -65,7 +67,7 @@ def get_cookie_names(session):
 
 def create_session():
     return aiohttp.ClientSession(
-        headers=HEADERS,
+        headers=apply_encoding_fallback(HEADERS),
         cookie_jar=aiohttp.CookieJar()
     )
 
